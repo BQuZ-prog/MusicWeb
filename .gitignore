@@ -1,0 +1,16 @@
+# Visual Studio & SSMS cache / user files
+.vs/
+*.suo
+*.ssms_suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# OS generated files
+Thumbs.db
+.DS_Store
+desktop.ini

@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# SQL Server Management Studio Solution File, Format Version 20.00
+VisualStudioVersion = 15.0.28307.421
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "QLWNN", "QLWNN\QLWNN.ssmssqlproj", "{A72E530B-FB6D-4B8C-BF00-6EC165F4F3E3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Default|Default = Default|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A72E530B-FB6D-4B8C-BF00-6EC165F4F3E3}.Default|Default.ActiveCfg = Default
+		{6CA4B333-77C5-4988-ABE5-4AF3016BFBE5}.Default|Default.ActiveCfg = Default
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {35F4471C-BC37-41C9-BCCF-377CC97189FC}
+	EndGlobalSection
+EndGlobal
