@@ -1,0 +1,308 @@
+/* ============================================================
+   DEFAULT.CSS — CSS riêng cho trang chủ Default.aspx
+   Nâng cấp: play overlay, lazy loading placeholder, skeleton
+   ============================================================ */
+
+.section-container { margin-bottom: 40px; }
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 12px;
+}
+.section-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+.section-badge {
+    font-size: 12px;
+    background: rgba(29, 185, 84, 0.12);
+    color: #1db954;
+    border: 1px solid rgba(29, 185, 84, 0.25);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+.section-subtitle { font-size: 13px; color: #777; margin-top: 5px; }
+
+/* SONG SLIDER WRAPPER & NÚT TRƯỢT Ở 2 GÓC TRÁI / PHẢI */
+.song-slider-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Nút trượt nằm ngang hai bên mép trái & phải của các bài hát */
+.btn-slider-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(18, 18, 18, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    z-index: 25;
+    outline: none;
+    user-select: none;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+    /* Mặc định mờ nhẹ, khi lia chuột đến mới sáng lên */
+    opacity: 0.25;
+    transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Nằm ở góc trái */
+.btn-slider-nav.btn-slider-prev {
+    left: 8px;
+}
+
+/* Nằm ở góc phải */
+.btn-slider-nav.btn-slider-next {
+    right: 8px;
+}
+
+/* Khi lia chuột vào khu vực danh sách bài hát: nút sáng rõ dần */
+.song-slider-wrapper:hover .btn-slider-nav {
+    opacity: 0.75;
+}
+
+/* Khi lia chuột trực tiếp lên nút: sáng rực lên với hiệu ứng màu Spotify */
+.btn-slider-nav:hover {
+    opacity: 1 !important;
+    background: #1db954;
+    border-color: #1db954;
+    color: #000000;
+    transform: translateY(-50%) scale(1.15);
+    box-shadow: 0 0 25px rgba(29, 185, 84, 0.65), 0 8px 25px rgba(0, 0, 0, 0.8);
+}
+.btn-slider-nav:active {
+    transform: translateY(-50%) scale(1.02);
+}
+.song-slider {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding: 10px 16px 22px 16px;
+    -webkit-overflow-scrolling: touch;
+}
+.song-slider::-webkit-scrollbar {
+    height: 6px;
+}
+.song-slider::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+}
+.song-slider::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    transition: background 0.2s;
+}
+.song-slider::-webkit-scrollbar-thumb:hover {
+    background: #1db954;
+}
+
+/* SONG GRID (FALLBACK) */
+.song-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 20px;
+}
+
+/* CỐ ĐỊNH KÍCH THƯỚC CARD TRONG SLIDER */
+.song-slider .song-card {
+    flex: 0 0 195px;
+    width: 195px;
+    min-width: 195px;
+    scroll-snap-align: start;
+}
+
+/* SONG CARD — Nâng cấp hoàn toàn */
+.song-card {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 14px;
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+    cursor: pointer;
+    text-align: left;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+.song-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* IMG WRAPPER */
+.song-img-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #1a1a1a;
+}
+.song-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    transition: transform 0.4s ease, filter 0.3s ease;
+}
+.song-card:hover img {
+    transform: scale(1.05);
+    filter: brightness(0.7);
+}
+
+/* PLAY OVERLAY — Hiện khi hover */
+.play-overlay {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 46px;
+    height: 46px;
+    background: #1db954;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    pointer-events: none;
+}
+.play-overlay::after {
+    content: '';
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 8px 0 8px 14px;
+    border-color: transparent transparent transparent #000;
+    margin-left: 2px;
+}
+.song-card:hover .play-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.song-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.song-card p {
+    font-size: 13px;
+    color: #a0a0a0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 6px;
+}
+
+/* SỐ THỨ TỰ BÀI HÁT */
+.song-index-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #1db954;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(29, 185, 84, 0.3);
+    z-index: 5;
+    backdrop-filter: blur(4px);
+}
+
+/* NÚT XÓA — Đã xóa khỏi trang chủ (chỉ giữ trong Manage) */
+
+/* BADGE LƯỢT NGHE */
+.song-plays-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: #1db954;
+    background: rgba(29, 185, 84, 0.08);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+.song-plays-tag.suggested {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.1);
+}
+
+/* EMPTY STATE */
+.empty-box {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    margin-top: 10px;
+}
+.empty-box .empty-icon {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 10px;
+    opacity: 0.7;
+}
+
+/* LAZY LOADING — Ảnh với placeholder */
+.song-card img[loading="lazy"] {
+    background: linear-gradient(135deg, #1a1a1a 0%, #222 100%);
+}
+
+/* RESPONSIVE CHO THIẾT BỊ DI ĐỘNG & TABLET */
+@media (max-width: 768px) {
+    .section-title { font-size: 20px; }
+    .song-slider {
+        gap: 14px;
+        padding-bottom: 16px;
+    }
+    .song-slider .song-card {
+        flex: 0 0 155px;
+        width: 155px;
+        min-width: 155px;
+        padding: 10px;
+    }
+    .btn-slider-nav {
+        width: 34px;
+        height: 34px;
+        font-size: 20px;
+        opacity: 0.55;
+    }
+    .btn-slider-nav.btn-slider-prev { left: 4px; }
+    .btn-slider-nav.btn-slider-next { right: 4px; }
+}
